@@ -1,0 +1,46 @@
+{% extends 'books/base.html' %}
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow border-0">
+            <div class="card-header bg-dark text-white p-3">
+                <h5 class="mb-0">{{ action }} Book</h5>
+            </div>
+            <div class="card-body p-4">
+                {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label class="form-label fw-medium">Title <span class="text-danger">*</span></label>
+                        <input type="text" name="title" class="form-control" value="{{ book.title|default:'' }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-medium">Author <span class="text-danger">*</span></label>
+                        <input type="text" name="author" class="form-control" value="{{ book.author|default:'' }}" required>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-medium">Genre <span class="text-danger">*</span></label>
+                            <input type="text" name="genre" class="form-control" value="{{ book.genre|default:'' }}" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-medium">Publication Year <span class="text-danger">*</span></label>
+                            <input type="number" name="publication_year" class="form-control" value="{{ book.publication_year|default:'' }}" required>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-medium">Reading Status</label>
+                        <select name="reading_status" class="form-select">
+                            <option value="Unread" {% if book.reading_status == 'Unread' %}selected{% endif %}>Unread</option>
+                            <option value="Reading" {% if book.reading_status == 'Reading' %}selected{% endif %}>Reading</option>
+                            <option value="Completed" {% if book.reading_status == 'Completed' %}selected{% endif %}>Completed</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 py-2">Save Book</button>
+                    <a href="{% url 'book_list' %}" class="btn btn-light w-100 mt-2 py-2">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
